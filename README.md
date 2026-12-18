@@ -1,46 +1,43 @@
+# 🌱 PlantsApp — Your Smart Plant Care Companion
 
-🌱 PlantsApp: Your Smart Plant Care Companion
+A native iOS app built with **SwiftUI** that makes daily plant care simple and rewarding. Instead of a plain reminder list, it gives real-time feedback on your progress so your plants stay happy and healthy.
 
-Overview
+Built with the **MVVM** pattern for a clean separation between UI and logic.
 
-plantsApp** is a beautifully designed, native iOS application built entirely with **SwiftUI** to simplify and gamify daily plant care. It moves beyond simple reminder lists, utilizing a dynamic tracking system that gives users real-time feedback on their progress, ensuring their plants stay happy and healthy.
+## ✨ Features
 
-The app is engineered using the **MVVM (Model-View-ViewModel)** architectural pattern, providing a clean separation between the UI and business logic, which enhances stability and maintainability.
+### Daily tracking (Today view)
+- **Progress bar** that fills up as you complete today's tasks.
+- **Smart header messages** that change with your progress:
+  - 0% done: *"Your plants are waiting for a sip 💦"*
+  - Partly done: *"3 of your plants feel loved today ✨"*
+  - All done: *"All plants feel loved today! Great job! ✨"*
+- **Quick check-off** — tap the checkmark on any plant to mark it done.
 
+### Completion flow
+When the progress bar reaches 100%, the app automatically returns to the welcome screen as a small celebration and clears completed reminders, ready for the next care cycle.
 
+### Reminder management
+- Add a plant with the floating **+** button: name, room, light, watering schedule and water amount.
+- Swipe to delete, and edit details in the plant detail view.
+- Local notifications remind you when it's time to water.
 
- ✨ Core Features and Functionality
+## ⚙️ Technical highlights
+- **`ReminderListViewModel`** (`ObservableObject`) holds the `@Published` reminders, so every screen updates instantly.
+- **Navigation** between the welcome and tracking states uses conditional rendering in `ContentView`.
+- **SwiftUI**: `NavigationStack`, `.sheet` modals, and `.onChange()` to trigger the post-completion flow.
 
- Dynamic Daily Tracking (Today Reminder View)**
+## 🗂️ Project structure
+```
+plant/
+├── model/          # Data models
+├── model view/     # ViewModels
+├── views/          # SwiftUI screens
+└── NotificationManager.swift
+```
 
-The main screen provides a clear overview of daily responsibilities:
+## 🛠️ Requirements
+Xcode 26+ · iOS 26+ · Swift 5
 
-Visual Progress Bar:** A dynamic progress bar at the top of the screen visually updates as tasks are completed, motivating the user towards full completion.
-Intelligent Header Messages:** The app provides contextual, encouraging text feedback based on the status of the day's tasks, managed by the `headerText` computed property:
- "Your plants are waiting for a sip 💦"** (When $0\%$ complete)
-   "3 of your plants feel loved today ✨"** (When partially complete)
- "All plants feel loved today! Great job! ✨"** (Upon 100% completion)
-Quick Check-off:** Users can easily tap the checkmark icon on any list item to instantly update its status.
-
-Seamless Completion Flow & Congratulation**
-
-A key feature is the automated transition after successful completion:
-
- Once the **Progress Bar** reaches $100\%$ (i.e., `allRemindersCompleted` is true), the app automatically navigates the user back to the **Starter/Welcome View**.
- This transition serves as a **congratulations screen**, simultaneously **clearing all completed reminders** (`viewModel.reminders.removeAll()`) to reset the app state for the next care cycle.
-
-Intuitive Reminder Management
-
-The floating **(+)** button allows users to set new plant reminders via a modal sheet (`SetReminderView`).
-The setup process is detailed, covering necessary parameters like **Plant Name**, **Room**, **Light Requirements**, **Watering Schedule**, and the specific **Water Amount** needed.
-Full data management capabilities are supported, including swipe-to-delete on list items and detailed editing via the `PlantDetailView`.
-
-
-
- ⚙️ Technical Highlights
-
-The application's logic is primarily driven by the central **`ReminderListViewModel`** (`ObservableObject`).
-
-**State Management:** The ViewModel manages the `reminders` array (`@Published`), ensuring the entire UI (`TodayReminderView` and `ContentView`) reacts immediately and automatically to any changes (like checking off a plant or adding a new one).
- **Architecture:** The entire navigation flow—switching between the initial welcome state and the active daily tracking state—is managed through **conditional rendering** within the main `ContentView.swift` file, making transitions efficient and controlled.
- **SwiftUI:** The UI leverages modern SwiftUI features, including `NavigationStack`, `.sheet` for modals, and the powerful `.onChange()` modifier to monitor the `allRemindersCompleted` state and trigger the post-completion automated navigation.
+---
+Designed & built by [Jumanah Aldowaish](https://jumanah-portfolio.netlify.app)
